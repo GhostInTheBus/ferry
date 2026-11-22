@@ -22,8 +22,10 @@ services:
       - ${FERRY_DATA_DIR:-./data}:/data
       # optional: lets Ferry reach other tailnet machines when Tailscale runs in
       # userspace mode (Synology's package does). Remove both lines if not needed.
+      # The second line mounts the folder holding tailscaled.sock, not the socket
+      # itself, so the socket still works after Tailscale restarts or updates.
       - ${TAILSCALE_BIN:-/volume1/@appstore/Tailscale/bin/tailscale}:/usr/local/bin/tailscale:ro
-      - ${TAILSCALE_SOCKET:-/volume1/@appdata/Tailscale/tailscaled.sock}:/var/run/tailscale/tailscaled.sock
+      - ${TAILSCALE_DIR:-/volume1/@appdata/Tailscale}:/var/run/tailscale:ro
     environment:
       FERRY_PASSWORD: ${FERRY_PASSWORD:?set FERRY_PASSWORD in .env}
       FERRY_LOCAL_NAME: ${FERRY_LOCAL_NAME:-NAS}
