@@ -122,3 +122,7 @@ python3 tests/e2e_cloud.py /tmp/ferrytest
 ## License
 
 MIT. Fonts: Barlow by Jeremy Tribby, SIL Open Font License (`web/fonts/OFL.txt`).
+
+## Support
+
+If you like this, you can [buy me a coffee](https://buymeacoffee.com/ghostinthebus).
